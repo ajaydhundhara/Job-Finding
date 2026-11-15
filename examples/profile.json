@@ -1,0 +1,12 @@
+{
+  "name": "Demo Candidate",
+  "target_roles": ["Software Engineer", "Backend Engineer"],
+  "locations": ["India", "Bengaluru"],
+  "skills": ["Python", "SQL", "AWS"],
+  "exclude_keywords": ["unpaid"],
+  "remote_only": false,
+  "resume_path": "resume.md",
+  "work_authorization": "",
+  "salary_expectations": "",
+  "notes": "Fictional demo profile. Replace with your own facts."
+}

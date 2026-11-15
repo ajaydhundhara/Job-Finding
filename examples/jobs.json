@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Backend Engineer",
+    "company": "Example Labs (fictional)",
+    "location": "Remote, India",
+    "remote": true,
+    "url": "https://example.com/jobs/backend-1",
+    "description": "Build Python APIs backed by SQL databases on AWS. Remote within India.",
+    "source": "demo"
+  },
+  {
+    "title": "Software Engineer",
+    "company": "Example Systems (fictional)",
+    "location": "Bengaluru, India",
+    "remote": false,
+    "url": "https://example.com/jobs/software-2",
+    "description": "Develop services in Java and SQL. Office-based role in Bengaluru.",
+    "source": "demo"
+  },
+  {
+    "title": "Marketing Manager",
+    "company": "Example Studio (fictional)",
+    "location": "London, UK",
+    "remote": false,
+    "url": "https://example.com/jobs/marketing-3",
+    "description": "Manage paid advertising campaigns.",
+    "source": "demo"
+  }
+]

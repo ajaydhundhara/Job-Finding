@@ -1,0 +1,7 @@
+.job-finding/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+exports/
