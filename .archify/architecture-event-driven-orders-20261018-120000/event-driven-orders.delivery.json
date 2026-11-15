@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b23a1822-edc8-4a40-bf7a-724df31fe775",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/ajay/work/Job-Finding/.archify/architecture-event-driven-orders-20261018-120000/candidate.json",
+  "output": "/Users/ajay/work/Job-Finding/.archify/architecture-event-driven-orders-20261018-120000/event-driven-orders.html",
+  "specification": {
+    "sha256": "611838544b9019fd6291a764fede238ce6f28b194d9b335d4c869beca7a89ea8",
+    "bytes": 4675
+  },
+  "artifact": {
+    "sha256": "0e7f453048e65866b55a68af0514cc9ebe620f6614a2974951fc44858ba1c3e5",
+    "bytes": 760984
+  }
+}

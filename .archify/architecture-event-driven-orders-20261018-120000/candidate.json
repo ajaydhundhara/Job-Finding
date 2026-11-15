@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Illustrative order intake and event fan-out",
+    "output": ".archify/architecture-event-driven-orders-20261018-120000/event-driven-orders.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Web / mobile",
+      "sublabel": "Shows pending order status",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        190,
+        70
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "cloud",
+      "label": "API gateway",
+      "sublabel": "Validate access token",
+      "pos": [
+        390,
+        60
+      ],
+      "size": [
+        190,
+        70
+      ]
+    },
+    {
+      "id": "order",
+      "type": "backend",
+      "label": "Order service",
+      "sublabel": "Authorize owner; save PENDING",
+      "pos": [
+        740,
+        60
+      ],
+      "size": [
+        190,
+        70
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Order DB + outbox",
+      "sublabel": "One atomic transaction",
+      "pos": [
+        740,
+        240
+      ],
+      "size": [
+        190,
+        70
+      ]
+    },
+    {
+      "id": "relay",
+      "type": "backend",
+      "label": "Outbox relay",
+      "sublabel": "Retry until published",
+      "pos": [
+        390,
+        240
+      ],
+      "size": [
+        190,
+        70
+      ]
+    },
+    {
+      "id": "broker",
+      "type": "messagebus",
+      "label": "Event broker",
+      "sublabel": "TLS + workload identity + ACLs",
+      "pos": [
+        390,
+        440
+      ],
+      "size": [
+        190,
+        70
+      ]
+    },
+    {
+      "id": "inventory",
+      "type": "backend",
+      "label": "Inventory service",
+      "sublabel": "Own data; deduplicate events",
+      "pos": [
+        40,
+        660
+      ],
+      "size": [
+        190,
+        70
+      ]
+    },
+    {
+      "id": "history",
+      "type": "backend",
+      "label": "Order history",
+      "sublabel": "Build query projection",
+      "pos": [
+        390,
+        660
+      ],
+      "size": [
+        190,
+        70
+      ]
+    },
+    {
+      "id": "notification",
+      "type": "backend",
+      "label": "Notification service",
+      "sublabel": "Notify: order received",
+      "pos": [
+        740,
+        660
+      ],
+      "size": [
+        190,
+        70
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "request",
+      "to": "gateway",
+      "label": "HTTPS + token",
+      "variant": "emphasis",
+      "from": "client"
+    },
+    {
+      "id": "route",
+      "to": "order",
+      "label": "Private HTTPS",
+      "variant": "security",
+      "from": "gateway"
+    },
+    {
+      "id": "commit",
+      "to": "store",
+      "label": "Commit order + event",
+      "variant": "default",
+      "from": "order"
+    },
+    {
+      "id": "read",
+      "to": "relay",
+      "label": "Read committed outbox",
+      "variant": "default",
+      "from": "store"
+    },
+    {
+      "id": "publish",
+      "to": "broker",
+      "label": "OrderPlaced",
+      "variant": "dashed",
+      "from": "relay"
+    },
+    {
+      "id": "reserve",
+      "to": "inventory",
+      "label": "Reserve stock",
+      "variant": "dashed",
+      "from": "broker"
+    },
+    {
+      "id": "project",
+      "to": "history",
+      "label": "Update view",
+      "variant": "dashed",
+      "from": "broker"
+    },
+    {
+      "id": "notify",
+      "to": "notification",
+      "label": "Send receipt",
+      "variant": "dashed",
+      "from": "broker"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Identity and access",
+      "items": [
+        "User signs in with OIDC; APIs validate access tokens and resource permissions.",
+        "Service calls use workload identity and scoped credentials; mTLS is an option.",
+        "Broker permissions restrict each producer and consumer."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Reliable processing",
+      "items": [
+        "Each consumer has its own subscription or consumer group and service-owned data.",
+        "Acknowledge after durable processing; retries require idempotent handlers.",
+        "This view ends at order intake. Payment, saga outcomes and compensation are subsequent flows."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Deployment",
+      "items": [
+        "Each service is deployed independently and can have multiple replicas.",
+        "API replicas scale on traffic; workers scale on queue age or consumer lag.",
+        "Use managed durable databases and messaging, with monitoring and recovery plans."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/ajay/work/Job-Finding/.archify/architecture-event-driven-orders-20261018-120000/candidate.json",
+    "sha256": "611838544b9019fd6291a764fede238ce6f28b194d9b335d4c869beca7a89ea8",
+    "bytes": 4675
+  },
+  "artifact": {
+    "path": "/Users/ajay/work/Job-Finding/.archify/architecture-event-driven-orders-20261018-120000/event-driven-orders.html",
+    "sha256": "0e7f453048e65866b55a68af0514cc9ebe620f6614a2974951fc44858ba1c3e5",
+    "bytes": 760984
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/ajay/work/Job-Finding/.archify/architecture-event-driven-orders-20261018-120000/event-driven-orders.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v26.12.0, libuv 1.53.0, darwin; pid=56594, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/ajay/work/Job-Finding/.archify/architecture-event-driven-orders-20261018-120000/event-driven-orders.finalize.json",
+    "summaryReceipt": "/Users/ajay/work/Job-Finding/.archify/architecture-event-driven-orders-20261018-120000/event-driven-orders.finalize-summary.json",
+    "browserCheckReceipt": "/Users/ajay/work/Job-Finding/.archify/architecture-event-driven-orders-20261018-120000/event-driven-orders.browser-check.json"
+  },
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-unavailable"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 510
+}
